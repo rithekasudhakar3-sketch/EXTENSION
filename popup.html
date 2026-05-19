@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Retrobit</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell" aria-label="QuestLog Todo">
+      <section class="hero-panel">
+        <div class="avatar-card" aria-label="Character avatar">
+          <div id="avatar" class="pixel-hero level-1" role="img" aria-label="Level 1 adventurer"></div>
+          <span id="moodLabel" class="mood-label">Ready</span>
+        </div>
+
+        <div class="stats-card">
+          <div class="title-row">
+            <h1>Retrobit</h1>
+            <span id="levelBadge" class="level-badge">LV 1</span>
+          </div>
+
+          <div class="xp-row">
+            <span id="xpText">0 / 100 XP</span>
+            <div class="xp-frame" aria-label="Experience progress">
+              <div id="xpBar" class="xp-fill"></div>
+            </div>
+          </div>
+
+          <div class="wallet-row">
+            <span class="stat-chip"><span class="coin-dot"></span><span id="coinText">0</span> Gems</span>
+            <span id="rankText" class="stat-chip">Novice</span>
+          </div>
+        </div>
+      </section>
+
+      <form id="questForm" class="quest-form">
+        <label class="sr-only" for="taskInput">New quest</label>
+        <input id="taskInput" type="text" maxlength="80" autocomplete="off" placeholder="Add a task...">
+
+        <div class="control-grid">
+          <label>
+            <span>Size</span>
+            <select id="sizeSelect">
+              <option value="small">+10 XP</option>
+              <option value="medium" selected> +25 XP</option>
+              <option value="large">+50 XP</option>
+            </select>
+          </label>
+
+          <label>
+            <span>Type</span>
+            <select id="typeSelect">
+              <option value="daily">Daily</option>
+              <option value="side" selected>Side</option>
+              <option value="main">Main</option>
+            </select>
+          </label>
+
+          <button class="add-button" type="submit">Add</button>
+        </div>
+      </form>
+
+      <section class="quest-panel">
+        <div class="panel-heading">
+          <h2>TO DO LIST</h2>
+          <span id="questCount">0 active</span>
+        </div>
+        <ul id="taskList" class="task-list" aria-live="polite"></ul>
+        <div id="emptyState" class="empty-state">
+          <div class="empty-icon"></div>
+          <p>No quests yet. Claim your first tiny victory.</p>
+        </div>
+      </section>
+
+      <section class="achievement-panel">
+        <div class="panel-heading">
+          <h2>Badges</h2>
+          <span id="badgeCount">0 / 4</span>
+        </div>
+        <div id="badgeList" class="badge-list"></div>
+      </section>
+    </main>
+
+    <div id="effectLayer" class="effect-layer" aria-hidden="true"></div>
+
+    <div id="levelModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-card">
+        <div class="modal-stars" aria-hidden="true">* * *</div>
+        <h2 id="modalTitle">Level Up!</h2>
+        <p id="modalText">You reached Level 2.</p>
+        <button id="modalClose" type="button">Continue</button>
+      </div>
+    </div>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
